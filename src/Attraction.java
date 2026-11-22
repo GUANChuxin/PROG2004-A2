@@ -1,0 +1,194 @@
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Queue;
+
+/**
+ * Abstract base class for all park attractions (rides and shows).
+ * Contains shared state: waiting line, visit history, operator, and cycle counter.
+ */
+public abstract class Attraction {
+    private String attractionId;
+    private String name;
+    private int maxVisitorsPerCycle;
+    private Staff operator;
+    private int cycleCount;
+    private Queue<Visitor> waitingLine;
+    private List<Visitor> visitHistory;
+
+    /**
+     * Constructor for Attraction.
+     * @param attractionId Unique identifier for the attraction
+     * @param name Display name of the attraction
+     * @param maxVisitorsPerCycle Maximum visitors served in one cycle
+     */
+    public Attraction(String attractionId, String name, int maxVisitorsPerCycle) {
+        this.attractionId = attractionId;
+        this.name = name;
+        this.maxVisitorsPerCycle = maxVisitorsPerCycle;
+        this.cycleCount = 0;
+        this.waitingLine = new LinkedList<>();
+        this.visitHistory = new ArrayList<>();
+    }
+
+    /**
+     * Assign a staff member as the operator of this attraction.
+     * @param staff Staff member to assign
+     */
+    public void assignOperator(Staff staff) {
+        this.operator = staff;
+        System.out.println("Assigned operator " + staff.getName() + " to " + name);
+    }
+
+    /**
+     * Remove the current operator from this attraction.
+     */
+    public void removeOperator() {
+        if (operator != null) {
+            System.out.println("Removed operator " + operator.getName() + " from " + name);
+            this.operator = null;
+        } else {
+            System.out.println("No operator assigned to " + name);
+        }
+    }
+
+    // --- Waiting line methods (Part 3) ---
+    /**
+     * Add a visitor to the end of the waiting line.
+     * @param visitor Visitor to join the queue
+     */
+    public void addVisitorToQueue(Visitor visitor) {
+        waitingLine.offer(visitor);
+        System.out.println("Visitor " + visitor.getName() + " joined the queue for " + name);
+    }
+
+    /**
+     * Remove and return the next visitor from the front of the line.
+     * @return Next visitor, or null if line is empty
+     */
+    public Visitor pollNextVisitor() {
+        Visitor next = waitingLine.poll();
+        if (next != null) {
+            System.out.println("Next visitor served from " + name + ": " + next.getName());
+        } else {
+            System.out.println("No visitors waiting in line for " + name);
+        }
+        return next;
+    }
+
+    /**
+     * Print all visitors currently in the waiting line, in order.
+     */
+    public void displayWaitingLine() {
+        System.out.println("=== Waiting line for " + name + " (" + waitingLine.size() + " visitors) ===");
+        for (Visitor v : waitingLine) {
+            System.out.println("  " + v);
+        }
+    }
+
+    // --- Visit history methods (Part 4) ---
+    /**
+     * Record a visitor in the attraction's service history.
+     * @param visitor Visitor who was served
+     */
+    public void addVisitorToHistory(Visitor visitor) {
+        visitHistory.add(visitor);
+        System.out.println("Recorded visitor " + visitor.getName() + " in history of " + name);
+    }
+
+    /**
+     * Check if a visitor appears in the history.
+     * @param visitor Visitor to check
+     * @return true if visitor is found in history
+     */
+    public boolean isVisitorInHistory(Visitor visitor) {
+        return visitHistory.contains(visitor);
+    }
+
+    /**
+     * Get the total number of visitor entries in the history.
+     * @return Total seats served count
+     */
+    public int getHistoryCount() {
+        return visitHistory.size();
+    }
+
+    /**
+     * Display history sorted by visitor age (natural ordering).
+     */
+    public void displayHistoryByAge() {
+        List<Visitor> sorted = new ArrayList<>(visitHistory);
+        sorted.sort(null); // uses Comparable natural ordering
+        System.out.println("=== Visit history of " + name + " (sorted by age) ===");
+        for (Visitor v : sorted) {
+            System.out.println("  " + v);
+        }
+    }
+
+    /**
+     * Display history sorted by name, then by ID for ties.
+     */
+    public void displayHistoryByNameAndId() {
+        List<Visitor> sorted = new ArrayList<>(visitHistory);
+        sorted.sort((v1, v2) -> {
+            int nameCompare = v1.getName().compareTo(v2.getName());
+            if (nameCompare != 0) {
+                return nameCompare;
+            }
+            return Integer.compare(v1.getId(), v2.getId());
+        });
+        System.out.println("=== Visit history of " + name + " (sorted by name + ID) ===");
+        for (Visitor v : sorted) {
+            System.out.println("  " + v);
+        }
+    }
+
+    /**
+     * Abstract method: run one operation cycle.
+     * Implemented differently by Ride and Show.
+     */
+    public abstract void runCycle();
+
+    // Getters and setters
+    public String getAttractionId() {
+        return attractionId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getMaxVisitorsPerCycle() {
+        return maxVisitorsPerCycle;
+    }
+
+    public Staff getOperator() {
+        return operator;
+    }
+
+    public int getCycleCount() {
+        return cycleCount;
+    }
+
+    protected void incrementCycleCount() {
+        this.cycleCount++;
+    }
+protected void setCycleCount(int count) {
+    this.cycleCount = count;
+}
+
+    public Queue<Visitor> getWaitingLine() {
+        return waitingLine;
+    }
+
+    public List<Visitor> getVisitHistory() {
+        return visitHistory;
+    }
+
+    @Override
+    public String toString() {
+        return "Attraction [ID: " + attractionId + ", Name: " + name +
+                ", Capacity per cycle: " + maxVisitorsPerCycle +
+                ", Cycles run: " + cycleCount + "]";
+    }
+}
