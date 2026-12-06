@@ -1,12 +1,19 @@
+import java.io.PrintWriter;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+
+/**
+ * Entry point for the theme park simulation.
+ * Each of the eight parts of the assessment is demonstrated in its own
+ * labelled section of main, so the console output can be followed part by part.
+ */
 public class AssignmentTwo {
+
     public static void main(String[] args) {
-        
+
         // ========== Part 1: Modelling the park's people ==========
-                // ========== Part 1: Modelling the park's people ==========
         System.out.println("===== Part 1: Modelling the park's people =====");
 
         // Create staff members
@@ -43,9 +50,7 @@ public class AssignmentTwo {
 
         System.out.println();
 
-        
         // ========== Part 2: Modelling the park's attractions ==========
-                // ========== Part 2: Modelling the park's attractions ==========
         System.out.println("===== Part 2: Modelling the park's attractions =====");
 
         // Create attractions and facility
@@ -63,26 +68,27 @@ public class AssignmentTwo {
         rollerCoaster.assignOperator(staff1);
         magicShow.assignOperator(staff1);
         rollerCoaster.removeOperator();
-        System.out.println("Ride operator after removal: " + (rollerCoaster.getOperator() == null ? "None" : rollerCoaster.getOperator().getName()));
+        System.out.println("Ride operator after removal: "
+                + (rollerCoaster.getOperator() == null ? "None" : rollerCoaster.getOperator().getName()));
 
-        // Inspection test
+        // Inspection test: the item is closed while the inspection runs
         System.out.println("\n--- Inspection test ---");
         Staff inspector = staff2;
         System.out.println("Inspecting ride:");
         inspector.performInspection(rollerCoaster);
-        System.out.println("Ride inspection status: " + (rollerCoaster.isUnderInspection() ? "Under inspection" : "Open"));
+        System.out.println("Ride inspection status: "
+                + (rollerCoaster.isUnderInspection() ? "Under inspection" : "Open"));
         System.out.println("Last result: " + rollerCoaster.getInspectionResult());
 
         System.out.println("\nInspecting toilet:");
         inspector.performInspection(mainToilet);
-        System.out.println("Toilet inspection status: " + (mainToilet.isUnderInspection() ? "Under inspection" : "Open"));
+        System.out.println("Toilet inspection status: "
+                + (mainToilet.isUnderInspection() ? "Under inspection" : "Open"));
         System.out.println("Last result: " + mainToilet.getInspectionResult());
 
         System.out.println();
 
-        
         // ========== Part 3: The waiting line ==========
-                // ========== Part 3: The waiting line ==========
         System.out.println("===== Part 3: The waiting line =====");
 
         // Reassign operator to the ride for testing
@@ -110,9 +116,7 @@ public class AssignmentTwo {
 
         System.out.println();
 
-        
         // ========== Part 4: The visit history ==========
-                // ========== Part 4: The visit history ==========
         System.out.println("===== Part 4: The visit history =====");
 
         // Add visitors to the visit history manually for demonstration
@@ -121,7 +125,7 @@ public class AssignmentTwo {
         magicShow.addVisitorToHistory(v3);
         magicShow.addVisitorToHistory(v2);
         magicShow.addVisitorToHistory(v4);
-        magicShow.addVisitorToHistory(v1); // add same visitor again to show duplicates are allowed
+        magicShow.addVisitorToHistory(v1); // add the same visitor again: duplicates are allowed
 
         // Check if a visitor is in history
         System.out.println("\n--- Checking visitor presence ---");
@@ -133,6 +137,10 @@ public class AssignmentTwo {
         System.out.println("\n--- History statistics ---");
         System.out.println("Total seats served (including repeats): " + magicShow.getHistoryCount());
 
+        // Display the history in the order visitors were served
+        System.out.println("\n--- History in the order visitors were served ---");
+        magicShow.displayHistory();
+
         // Display history in two different orders
         System.out.println("\n--- History sorted by age ---");
         magicShow.displayHistoryByAge();
@@ -142,9 +150,7 @@ public class AssignmentTwo {
 
         System.out.println();
 
-        
         // ========== Part 5: Operating an attraction ==========
-                // ========== Part 5: Operating an attraction ==========
         System.out.println("===== Part 5: Operating an attraction =====");
 
         // --- Test 1: Ride normal operation ---
@@ -169,7 +175,7 @@ public class AssignmentTwo {
         System.out.println("\n--- Test 3: Ride under inspection ---");
         rollerCoaster.startInspection();
         rollerCoaster.runCycle();
-        rollerCoaster.endInspection("Passed - safe to operate"); // end inspection for later use
+        rollerCoaster.endInspection("Passed - safe to operate");
 
         // --- Test 4: Show runs even with empty queue ---
         System.out.println("\n--- Test 4: Show with empty queue (empty house) ---");
@@ -187,9 +193,7 @@ public class AssignmentTwo {
 
         System.out.println();
 
-        
         // ========== Part 6: Managing the park ==========
-                // ========== Part 6: Managing the park ==========
         System.out.println("===== Part 6: Managing the park =====");
 
         // Create theme park and register attractions
@@ -219,16 +223,25 @@ public class AssignmentTwo {
         System.out.println("\n--- Park-wide statistics ---");
         int distinctVisitors = park.getDistinctVisitorCount();
         System.out.println("Total distinct visitors across the park: " + distinctVisitors);
-        System.out.println("(Same visitor visiting multiple attractions counts only once)");
+        System.out.println("(The same visitor visiting several attractions counts only once)");
 
         System.out.println();
 
-        
         // ========== Part 7: Backing up and restoring the park ==========
-                // ========== Part 7: Backing up and restoring the park ==========
         System.out.println("===== Part 7: Backing up and restoring the park =====");
 
         String saveFileName = "park_backup.txt";
+
+        // Put visitors back into the waiting lines so the backup also holds non-empty queues
+        rollerCoaster.assignOperator(staff1);
+        rollerCoaster.addVisitorToQueue(v2);
+        rollerCoaster.addVisitorToQueue(v3);
+        magicShow.addVisitorToQueue(v4);
+
+        System.out.println("\n--- Park state before saving ---");
+        park.printAttractionVisitorCounts();
+        System.out.println("Thunder Roller Coaster waiting line: "
+                + rollerCoaster.getWaitingLine().size() + " visitors");
 
         // Save the current park state
         System.out.println("\n--- Saving park data ---");
@@ -250,7 +263,18 @@ public class AssignmentTwo {
             System.out.println("  Cycles run: " + restoredRide.getCycleCount());
             System.out.println("  Waiting line size: " + restoredRide.getWaitingLine().size());
             System.out.println("  History count: " + restoredRide.getHistoryCount());
-            System.out.println("  Has operator: " + (restoredRide.getOperator() != null ? "Yes" : "No"));
+            System.out.println("  Has operator: "
+                    + (restoredRide.getOperator() != null ? "Yes" : "No"));
+            System.out.println("  Restored waiting line, in order:");
+            for (Visitor v : restoredRide.getWaitingLine()) {
+                System.out.println("    " + v);
+            }
+        }
+
+        // The restored park must behave like a working park, not just hold data
+        System.out.println("\n--- Running a cycle in the restored park ---");
+        if (restoredRide != null) {
+            restoredRide.runCycle();
         }
 
         // Test error handling: try to load a non-existent file
@@ -258,14 +282,35 @@ public class AssignmentTwo {
         ThemePark badLoad = ThemePark.loadFromFile("nonexistent_file.txt");
         System.out.println("Attractions in failed load: " + badLoad.getAttractions().size());
 
+        // Test error handling: one corrupted line must not cost the rest of the data
+        System.out.println("\n--- Error handling test: corrupted line in file ---");
+        String corruptFileName = "park_backup_corrupt.txt";
+        try (PrintWriter writer = new PrintWriter(corruptFileName)) {
+            writer.println("RIDE,R009,Survivor Ride,2,0,null,null,0,null");
+            writer.println("QUEUE");
+            writer.println("V,301,Broken Age,not-a-number,CT301"); // malformed: age is not a number
+            writer.println("V,302,Survives Fine,30,CT302");        // this line must still load
+            writer.println("HISTORY");
+            writer.println("V,303,History Person,41,CT303");
+        } catch (java.io.IOException e) {
+            System.out.println("Could not create the corrupt test file: " + e.getMessage());
+        }
+        ThemePark recoveredPark = ThemePark.loadFromFile(corruptFileName);
+        System.out.println("Attractions recovered from the corrupted file: "
+                + recoveredPark.getAttractions().size());
+        recoveredPark.printAttractionVisitorCounts();
+        Attraction survivor = recoveredPark.getAttractionById("R009");
+        if (survivor != null) {
+            System.out.println("Survivor Ride waiting line: " + survivor.getWaitingLine().size()
+                    + " visitor(s), history: " + survivor.getHistoryCount());
+        }
+
         System.out.println();
 
-        
         // ========== Part 8: Running the park concurrently ==========
-                // ========== Part 8: Running the park concurrently ==========
         System.out.println("===== Part 8: Running the park concurrently =====");
 
-        // Prepare attractions with full queues for concurrent test
+        // Prepare attractions with full queues for the concurrent test
         Ride concurrentRide = new Ride("R003", "Bumper Cars", 2);
         Show concurrentShow = new Show("S002", "Fireworks Show", 3);
         concurrentRide.assignOperator(staff1);
@@ -280,12 +325,12 @@ public class AssignmentTwo {
         // Thread-safe park-wide total counter
         AtomicInteger totalServed = new AtomicInteger(0);
 
-        // Create a thread pool with 2 worker threads
+        // Create a thread pool with two worker threads
         ExecutorService executor = Executors.newFixedThreadPool(2);
 
         System.out.println("\n--- Starting concurrent attraction operation ---");
 
-        // Submit ride task to the pool
+        // Submit the ride task to the pool
         executor.submit(() -> {
             for (int i = 0; i < 5; i++) {
                 int before = concurrentRide.getHistoryCount();
@@ -301,7 +346,7 @@ public class AssignmentTwo {
             System.out.println("Concurrent ride finished all cycles.");
         });
 
-        // Submit show task to the pool
+        // Submit the show task to the pool
         executor.submit(() -> {
             for (int i = 0; i < 5; i++) {
                 int before = concurrentShow.getHistoryCount();
@@ -325,13 +370,12 @@ public class AssignmentTwo {
             System.out.println("Concurrent operation was interrupted.");
         }
 
-        // Print final result
+        // Print the final result
         System.out.println("\n--- All concurrent operations finished ---");
         System.out.println("Final park-wide total visitors served: " + totalServed.get());
         System.out.println("Ride history count: " + concurrentRide.getHistoryCount());
         System.out.println("Show history count: " + concurrentShow.getHistoryCount());
 
         System.out.println("\n===== End of Assignment 2 Demo =====");
-
     }
 }
