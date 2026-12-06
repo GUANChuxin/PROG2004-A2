@@ -1,4 +1,6 @@
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
@@ -114,6 +116,16 @@ public abstract class Attraction {
     }
 
     /**
+     * Display the history in the order the visitors were served.
+     */
+    public void displayHistory() {
+        System.out.println("=== Visit history of " + name + " (" + visitHistory.size() + " seats served, in order) ===");
+        for (Visitor v : visitHistory) {
+            System.out.println("  " + v);
+        }
+    }
+
+    /**
      * Display history sorted by visitor age (natural ordering).
      */
     public void displayHistoryByAge() {
@@ -173,16 +185,26 @@ public abstract class Attraction {
     protected void incrementCycleCount() {
         this.cycleCount++;
     }
-protected void setCycleCount(int count) {
-    this.cycleCount = count;
-}
 
-    public Queue<Visitor> getWaitingLine() {
-        return waitingLine;
+    protected void setCycleCount(int count) {
+        this.cycleCount = count;
     }
 
+    /**
+     * Read-only view of the waiting line, so callers cannot add or remove
+     * visitors behind the attraction's back.
+     * @return Unmodifiable view of the waiting line
+     */
+    public Collection<Visitor> getWaitingLine() {
+        return Collections.unmodifiableCollection(waitingLine);
+    }
+
+    /**
+     * Read-only view of the visit history.
+     * @return Unmodifiable view of the visit history
+     */
     public List<Visitor> getVisitHistory() {
-        return visitHistory;
+        return Collections.unmodifiableList(visitHistory);
     }
 
     @Override
