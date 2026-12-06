@@ -19,6 +19,21 @@ public class Visitor extends Person implements Comparable<Visitor> {
         this.ticketId = ticketId;
     }
 
+    /**
+     * Convenience constructor for a visitor who has not been issued a ticket id yet.
+     * The ticket id is derived from the visitor id so it is still unique and readable.
+     * @param id Unique visitor ID
+     * @param name Visitor name
+     * @param age Visitor age
+     */
+    public Visitor(int id, String name, int age) {
+        this(id, name, age, "T" + id);
+    }
+
+    /**
+     * Returns the ticket identifier printed on this visitor's ticket.
+     * @return The ticket id
+     */
     public String getTicketId() {
         return ticketId;
     }
@@ -46,11 +61,20 @@ public class Visitor extends Person implements Comparable<Visitor> {
         return getId() == visitor.getId();
     }
 
+    /**
+     * Hash code consistent with equals: two visitors with the same id share a hash,
+     * which is what lets a HashSet recognise the same person twice.
+     * @return Hash code built from the visitor id
+     */
     @Override
     public int hashCode() {
         return Objects.hash(getId());
     }
 
+    /**
+     * Returns a readable description of the visitor, used by every display method.
+     * @return Formatted string with all visitor details
+     */
     @Override
     public String toString() {
         return "Visitor [" + super.toString() + ", Ticket ID: " + ticketId + "]";

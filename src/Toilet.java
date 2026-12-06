@@ -3,8 +3,8 @@
  * Not an attraction, but can be inspected by staff.
  */
 public class Toilet implements Inspectable {
-    private String facilityId;
-    private String location;
+    private final String facilityId;
+    private final String location;
     private boolean underInspection;
     private String inspectionResult;
 
@@ -43,14 +43,26 @@ public class Toilet implements Inspectable {
         return inspectionResult;
     }
 
+    /**
+     * Returns the unique identifier of this facility.
+     * @return The facility id
+     */
     public String getFacilityId() {
         return facilityId;
     }
 
+    /**
+     * Returns where this facility is located in the park.
+     * @return The location description
+     */
     public String getLocation() {
         return location;
     }
 
+    /**
+     * Returns a readable description including the current open or closed state.
+     * @return Formatted string with all facility details
+     */
     @Override
     public String toString() {
         return "Toilet [ID: " + facilityId + ", Location: " + location +

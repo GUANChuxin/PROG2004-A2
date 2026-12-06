@@ -48,6 +48,14 @@ public class AssignmentTwo {
             System.out.println("  " + v);
         }
 
+        // A second, shorter constructor gives a sensible default instead of forcing
+        // every caller to invent a position or a ticket id just to build the object.
+        System.out.println("\nObjects created with the convenience constructors:");
+        Staff staff3 = new Staff(103, "Carla Mendes", 26);
+        Visitor v5 = new Visitor(205, "Grace Lee", 30);
+        System.out.println("  " + staff3 + "  <- position defaulted to General Staff");
+        System.out.println("  " + v5 + "  <- ticket id derived from the visitor id");
+
         System.out.println();
 
         // ========== Part 2: Modelling the park's attractions ==========

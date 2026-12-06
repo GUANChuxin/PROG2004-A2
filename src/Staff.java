@@ -16,6 +16,22 @@ public class Staff extends Person {
         this.position = position;
     }
 
+    /**
+     * Convenience constructor for a staff member whose position is not known yet.
+     * The position falls back to a sensible default instead of forcing the caller
+     * to invent one, which keeps simple test data short.
+     * @param id Unique staff ID
+     * @param name Staff name
+     * @param age Staff age
+     */
+    public Staff(int id, String name, int age) {
+        this(id, name, age, "General Staff");
+    }
+
+    /**
+     * Returns the job position of this staff member.
+     * @return The position description
+     */
     public String getPosition() {
         return position;
     }

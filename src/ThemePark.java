@@ -202,6 +202,10 @@ public class ThemePark {
         return loadedPark;
     }
 
+    /**
+     * Returns all registered attractions keyed by their id.
+     * @return The map of attractions in this park
+     */
     public Map<String, Attraction> getAttractions() {
         return attractions;
     }

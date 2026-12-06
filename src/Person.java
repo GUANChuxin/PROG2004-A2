@@ -41,15 +41,27 @@ public abstract class Person {
         return age;
     }
 
-    // Getters
+    // Getters: read access only, so a person's state cannot be changed from outside
+    /**
+     * Returns the numeric identifier of this person.
+     * @return The unique identifier
+     */
     public int getId() {
         return id;
     }
 
+    /**
+     * Returns the full name of this person.
+     * @return The name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns the age of this person.
+     * @return The age, always zero or greater
+     */
     public int getAge() {
         return age;
     }

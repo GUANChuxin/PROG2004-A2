@@ -104,7 +104,10 @@ public abstract class Attraction {
      * @return true if visitor is found in history
      */
     public boolean isVisitorInHistory(Visitor visitor) {
-        return visitHistory.contains(visitor);
+        boolean found = visitHistory.contains(visitor);
+        System.out.println("Checked history of " + name + " for visitor " + visitor.getName()
+                + ": " + (found ? "found" : "not found"));
+        return found;
     }
 
     /**
@@ -162,30 +165,57 @@ public abstract class Attraction {
     public abstract void runCycle();
 
     // Getters and setters
+    /**
+     * Returns the unique identifier used to look this attraction up in the park.
+     * @return The attraction id
+     */
     public String getAttractionId() {
         return attractionId;
     }
 
+    /**
+     * Returns the display name of this attraction.
+     * @return The attraction name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns how many visitors one cycle can take.
+     * @return Capacity per cycle
+     */
     public int getMaxVisitorsPerCycle() {
         return maxVisitorsPerCycle;
     }
 
+    /**
+     * Returns the staff member currently operating this attraction.
+     * @return The operator, or null when nobody is assigned
+     */
     public Staff getOperator() {
         return operator;
     }
 
+    /**
+     * Returns how many cycles this attraction has run during the day.
+     * @return The cycle counter
+     */
     public int getCycleCount() {
         return cycleCount;
     }
 
+    /**
+     * Adds one to the cycle counter. Called by the subclass after a successful cycle.
+     */
     protected void incrementCycleCount() {
         this.cycleCount++;
     }
 
+    /**
+     * Restores the cycle counter when a saved park is loaded from file.
+     * @param count The number of cycles the attraction had already run
+     */
     protected void setCycleCount(int count) {
         this.cycleCount = count;
     }

@@ -42,6 +42,7 @@ src/
 | Inheritance | `Person → Staff, Visitor`; `Attraction → Ride, Show` | The shared state (id, name, age / waiting line, history, operator, cycle count) is written once in the parent instead of being duplicated in each subclass. |
 | Abstraction | `Attraction` (abstract class), `Inspectable` (interface) | `Attraction` cannot be instantiated and leaves `runCycle()` unimplemented, so each kind of attraction must define its own rule. `Inspectable` gives a shared contract to classes with no common ancestor, such as `Ride` and `Toilet`. |
 | Polymorphism | `Ride.runCycle`, `Show.runCycle`; `Staff.performInspection(Inspectable)` | The same call behaves differently depending on the real object, and one inspection method works for any inspectable type. |
+| Second constructor | `Staff(id, name, age)`, `Visitor(id, name, age)` | Both roles can be built with a sensible default (position "General Staff", ticket id derived from the visitor id), so a caller who does not need those details does not have to invent them. |
 | Persistence | `ThemePark.saveToFile`, `loadFromFile` | A readable, line-based text format: one attraction per header line, followed by `QUEUE` and `HISTORY` sections. A single malformed line is skipped instead of losing the whole file. |
 | Concurrency | `AssignmentTwo` Part 8 | Two attractions run their cycles at the same time on a fixed thread pool; the shared total is an `AtomicInteger` so no update is lost. |
 
