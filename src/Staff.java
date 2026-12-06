@@ -27,7 +27,12 @@ public class Staff extends Person {
     public void performInspection(Inspectable inspectableItem) {
         System.out.println("Staff " + getName() + " (ID: " + getId() + ") starts inspection.");
         inspectableItem.startInspection();
+        // While the inspection is running the item is closed and cannot be used.
+        System.out.println("  Item status during inspection: "
+                + (inspectableItem.isUnderInspection() ? "CLOSED - not in use" : "open"));
         inspectableItem.endInspection("Passed - All safety checks completed successfully");
+        System.out.println("  Item status after inspection: "
+                + (inspectableItem.isUnderInspection() ? "still closed" : "reopened"));
     }
 
     @Override
