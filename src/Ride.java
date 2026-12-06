@@ -68,6 +68,8 @@ public class Ride extends Attraction implements Inspectable {
             served++;
         }
         incrementCycleCount();
-        System.out.println("Cycle completed. Served " + served + " visitors. Total cycles: " + getCycleCount());
+        System.out.println("Cycle completed. Served " + served
+                + (served == 1 ? " visitor." : " visitors.")
+                + " Total cycles: " + getCycleCount());
     }
 }

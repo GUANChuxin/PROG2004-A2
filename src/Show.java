@@ -34,6 +34,8 @@ public class Show extends Attraction {
             served++;
         }
         incrementCycleCount();
-        System.out.println("Show cycle completed. Admitted " + served + " visitors. Total cycles: " + getCycleCount());
+        System.out.println("Show cycle completed. Admitted " + served
+                + (served == 1 ? " visitor." : " visitors.")
+                + " Total cycles: " + getCycleCount());
     }
 }

@@ -54,7 +54,9 @@ public class ThemePark {
     public void printAttractionVisitorCounts() {
         System.out.println("=== Visitor count per attraction ===");
         for (Attraction a : attractions.values()) {
-            System.out.println("  " + a.getName() + ": " + a.getHistoryCount() + " seats served");
+            int served = a.getHistoryCount();
+            System.out.println("  " + a.getName() + ": " + served
+                    + (served == 1 ? " seat served" : " seats served"));
         }
     }
 
