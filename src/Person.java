@@ -16,7 +16,7 @@ public abstract class Person {
     public Person(int id, String name, int age) {
         this.id = id;
         this.name = name;
-        setAge(age);
+        this.age = validateAge(age);
     }
 
     /**
@@ -24,10 +24,21 @@ public abstract class Person {
      * @param age Age value to set
      */
     public void setAge(int age) {
+        this.age = validateAge(age);
+    }
+
+    /**
+     * Checks that an age is realistic before it is stored.
+     * Kept private and static so the constructor and the setter share one rule
+     * without the constructor calling an overridable method.
+     * @param age Age value to check
+     * @return The same age if it is valid
+     */
+    private static int validateAge(int age) {
         if (age < 0) {
             throw new IllegalArgumentException("Age cannot be a negative number.");
         }
-        this.age = age;
+        return age;
     }
 
     // Getters
