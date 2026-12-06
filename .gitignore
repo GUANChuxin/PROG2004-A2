@@ -1,0 +1,12 @@
+# Compiled output
+bin/
+*.class
+
+# Files produced when the demo runs
+park_backup.txt
+park_backup_corrupt.txt
+console_output.txt
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
