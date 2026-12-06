@@ -10,13 +10,13 @@ import java.util.Queue;
  * Contains shared state: waiting line, visit history, operator, and cycle counter.
  */
 public abstract class Attraction {
-    private String attractionId;
-    private String name;
-    private int maxVisitorsPerCycle;
+    private final String attractionId;
+    private final String name;
+    private final int maxVisitorsPerCycle;
     private Staff operator;
     private int cycleCount;
-    private Queue<Visitor> waitingLine;
-    private List<Visitor> visitHistory;
+    private final Queue<Visitor> waitingLine;
+    private final List<Visitor> visitHistory;
 
     /**
      * Constructor for Attraction.
